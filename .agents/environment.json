@@ -1,0 +1,3 @@
+{
+  "install": "sed -i '/case \\$- in/,/esac/d' ~/.bashrc 2>/dev/null || true; if ! command -v sshpass >/dev/null 2>&1 || ! command -v rsync >/dev/null 2>&1 || ! command -v ssh >/dev/null 2>&1; then sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends openssh-client rsync sshpass; fi; chmod +x scripts/deploy.sh 2>/dev/null || true"
+}
